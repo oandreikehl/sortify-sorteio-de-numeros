@@ -9,9 +9,14 @@ buttonRaffle.addEventListener("click", function () {
     const valueMin = Number(inputMin.value);
     const valueMax = Number(inputMax.value);
 
-    const result = Math.floor(Math.random() * (valueMax - valueMin + 1)) + valueMin;
+    if (valueMin >= valueMax) {
+        alert("O valor mínimo precisa ser MENOR que o valor máximo")
+    } else {
+        const result = Math.floor(Math.random() * (valueMax - valueMin + 1)) + valueMin;
 
     spaceResult.textContent = result;
     spaceResult.style.display = "flex";
+    }
+
 });
 
